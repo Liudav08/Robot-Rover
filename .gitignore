@@ -1,0 +1,27 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ROS 2, embedded builds and Python
+/software/ros2_ws/build/
+/software/ros2_ws/install/
+/software/ros2_ws/log/
+.pio/
+/firmware/build/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local recordings and CAD recovery files
+*.bag
+*.db3
+*.mcap
+~$*
+*.kicad_prl
+*-backups/

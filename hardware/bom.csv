@@ -1,0 +1,15 @@
+ID,Subsystem,Item,Proposed model,Qty,Unit cost CAD,Status,Source URL,Notes
+P01,Power,Battery,3S LiPo,1,,Proposed,,Record capacity and connector
+P02,Power,Pi regulator,5 V 5 A candidate,1,,Review,,Verify supply interface and load margin
+P03,Power,Distribution and protection,,,,Review,,Document each branch separately
+C01,Compute,Host,Raspberry Pi 5 8 GB,1,,Proposed,,Record OS image
+C02,Compute,Active cooler,Pi 5 Active Cooler,1,,Proposed,,Check clearance
+C03,Control,Microcontroller,ESP32-S3,1,,Proposed,,Record development board revision
+D01,Drive,Encoder gearmotor,JGB37-520 12 V,2,,Proposed,,Confirm gear ratio and encoder counts
+D02,Drive,Dual motor driver,,1,,Review,,See decision D02
+S01,Sensing,LiDAR,RPLIDAR C1,1,,Proposed,,Confirm adapter
+S02,Sensing,Camera,USB webcam,1,,Proposed,,Record field of view
+S03,Sensing,IMU,,1,,Review,,See decision D03
+A01,Arm,Bus servo,Feetech STS3215 12 V,6,,Proposed,,Quantity per SO-101 arm
+A02,Arm,Bus adapter,,1,,Proposed,,Confirm bus topology
+M01,Mechanical,Chassis and mounts,Custom printed set,1,,Proposed,,Track material mass by revision
