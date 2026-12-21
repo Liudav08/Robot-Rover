@@ -25,3 +25,8 @@ __pycache__/
 ~$*
 *.kicad_prl
 *-backups/
+
+# Contribution guide and GitHub templates
+/CONTRIBUTING.md
+/.github/ISSUE_TEMPLATE/
+/.github/pull_request_template.md
