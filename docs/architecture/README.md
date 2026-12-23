@@ -1,12 +1,12 @@
 # System architecture
 
-The proposed split keeps wheel control on the ESP32-S3. The Pi handles the sensor streams, operator commands and future navigation stack.
+The proposed split keeps wheel control on the STM32G474. The Pi handles the sensor streams, operator commands and future navigation stack.
 
 ```mermaid
 flowchart TD
   Operator[Operator] --> Pi[Raspberry Pi 5 / ROS 2]
   Sensors[LiDAR, camera and IMU] --> Pi
-  Pi -->|Motion requests| MCU[ESP32-S3]
+  Pi -->|Motion requests| MCU[STM32G474]
   MCU -->|Counts and faults| Pi
   MCU --> Driver[Dual motor driver]
   Driver --> Motors[Left and right motors]
