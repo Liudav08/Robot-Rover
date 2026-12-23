@@ -5,4 +5,4 @@ LEFT_A,Left encoder,STM32G474,,,Unassigned,Check output type
 LEFT_B,Left encoder,STM32G474,,,Unassigned,Check output type
 RIGHT_A,Right encoder,STM32G474,,,Unassigned,Check output type
 RIGHT_B,Right encoder,STM32G474,,,Unassigned,Check output type
-HOST_LINK,Pi,ESP32-S3,,,Unassigned,See decision D05
+HOST_LINK,Pi,STM32G474,,,Unassigned,See decision D05
