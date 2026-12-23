@@ -1,8 +1,11 @@
 Signal,From,To,Board pin,Logic voltage,Status,Notes
-LEFT_CTRL,STM32G474,Driver A,,,Unassigned,Expand for selected driver inputs
-RIGHT_CTRL,STM32G474,Driver B,,,Unassigned,Expand for selected driver inputs
-LEFT_A,Left encoder,STM32G474,,,Unassigned,Check output type
-LEFT_B,Left encoder,STM32G474,,,Unassigned,Check output type
-RIGHT_A,Right encoder,STM32G474,,,Unassigned,Check output type
-RIGHT_B,Right encoder,STM32G474,,,Unassigned,Check output type
-HOST_LINK,Pi,STM32G474,,,Unassigned,See decision D05
+LEFT_IN1,STM32G474,Left DRV8871 IN1,,3.3 V,Unassigned,PWM capable pin
+LEFT_IN2,STM32G474,Left DRV8871 IN2,,3.3 V,Unassigned,PWM capable pin
+RIGHT_IN1,STM32G474,Right DRV8871 IN1,,3.3 V,Unassigned,PWM capable pin
+RIGHT_IN2,STM32G474,Right DRV8871 IN2,,3.3 V,Unassigned,PWM capable pin
+LEFT_A,Left encoder,STM32G474,,3.3 V,Unassigned,Power encoder from 3.3 V. Check output type
+LEFT_B,Left encoder,STM32G474,,3.3 V,Unassigned,Power encoder from 3.3 V. Check output type
+RIGHT_A,Right encoder,STM32G474,,3.3 V,Unassigned,Power encoder from 3.3 V. Check output type
+RIGHT_B,Right encoder,STM32G474,,3.3 V,Unassigned,Power encoder from 3.3 V. Check output type
+IMU_TX,BNO085,STM32G474,,3.3 V,Unassigned,UART-RVC at 115200 baud. Pull P0 high on the breakout
+HOST_LINK,Pi,STM32G474,USB-C,,Selected,USB CDC. See decision D05

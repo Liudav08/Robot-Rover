@@ -16,21 +16,25 @@
 
 ## Project description
 
-<!-- Describe the rover's purpose and add a demo GIF here. -->
+A ROS 2 mobile manipulator: a differential drive base with LiDAR navigation and an SO-101 arm. The rover is being assembled and has not been driven yet.
+
+<!-- Add a demo GIF here. -->
 
 ## Hardware
 
-* Onboard computer and microcontroller
-* Chassis and drivetrain
-* Sensors
-* Robotic arm
-* Power distribution
+* Raspberry Pi 5 and STM32G474 microcontroller
+* Two driven wheels with encoders and a swivel caster
+* RPLIDAR C1, BNO085 IMU and two USB cameras
+* SO-101 follower arm, with a separate leader arm for teleoperation
+* 3S LiPo with fused branches and a relay emergency stop
 
-[Bill of materials](hardware/bom.csv) · [Mechanical design](hardware/mechanical/README.md) · [Electrical design](hardware/electrical/README.md)
+[Bill of materials](hardware/bom.csv) · [Mechanical design](hardware/mechanical/README.md) · [Electrical design](hardware/electrical/README.md) · [Design decisions](docs/decisions/README.md)
 
 ## Technologies
 
-<!-- List the operating system, ROS 2 distribution, programming languages and libraries. -->
+* Ubuntu 24.04 and ROS 2 Jazzy with Cyclone DDS
+* `ros2_control` for the base and arm
+* STM32 firmware linked to the Pi over USB CDC
 
 ## Software workflow
 

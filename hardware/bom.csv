@@ -1,15 +1,35 @@
 ID,Subsystem,Item,Proposed model,Qty,Unit cost CAD,Status,Source URL,Notes
-P01,Power,Battery,3S LiPo,1,,Proposed,,Record capacity and connector
-P02,Power,Pi regulator,5 V 5 A candidate,1,,Review,,Verify supply interface and load margin
-P03,Power,Distribution and protection,,,,Review,,Document each branch separately
-C01,Compute,Host,Raspberry Pi 5 8 GB,1,,Proposed,,Record OS image
-C02,Compute,Active cooler,Pi 5 Active Cooler,1,,Proposed,,Check clearance
-C03,Control,Microcontroller,STM32G474,1,,Proposed,,Record development board revision
-D01,Drive,Encoder gearmotor,JGB37-520 12 V,2,,Proposed,,Confirm gear ratio and encoder counts
-D02,Drive,Dual motor driver,,1,,Review,,See decision D02
-S01,Sensing,LiDAR,RPLIDAR C1,1,,Proposed,,Confirm adapter
-S02,Sensing,Camera,USB webcam,1,,Proposed,,Record field of view
-S03,Sensing,IMU,,1,,Review,,See decision D03
-A01,Arm,Bus servo,Feetech STS3215 12 V,6,,Proposed,,Quantity per SO-101 arm
-A02,Arm,Bus adapter,,1,,Proposed,,Confirm bus topology
+P01,Power,Battery,3S LiPo about 5000 mAh with XT60,1,,Selected,,Record exact model and capacity on arrival. Store and charge in a fire bag
+P02,Power,Pi regulator,WHEELTEC P23C 5 V 5 A USB-C PD board,1,,Ordered,,Use its PD 5V5A port with a 5 A USB-C to C cable
+P03,Power,Main fuse,Inline mini blade holder with 15 A fuse,1,,Ordered,,Between battery and main switch
+P04,Power,Main switch,22 mm latching metal pushbutton,1,,Ordered,,Check the contact rating against measured load
+P05,Power,Compute fuse,Inline mini blade holder with 5 A fuse,1,,Ordered,,Feeds P02 ahead of the emergency stop
+P06,Power,Actuator fuse box,2-in 4-out mini blade fuse box,1,,Ordered,,Drive 5 A and arm 5 A with spare outputs
+P07,Power,Emergency stop,CHNT NP2-BS542 with one NC contact,1,,Ordered,,Switches the relay coil only. See decision D06
+P08,Power,Actuator relay,12 V 40 A 4-pin NO automotive relay with wired socket,1,,Ordered,,Fit FR207 flyback diode across the coil
+P09,Power,Splice connectors,WAGO 221-415,,,Ordered,,Power branch split
+P10,Power,Battery alarm,BX100 cell voltage alarm,1,,Ordered,,Set to 3.4 V per cell
+P11,Power,Battery charger,B3 2S-3S balance charger,1,,Ordered,,
+C01,Compute,Host,Raspberry Pi 5 8 GB,1,,Received,https://www.raspberrypi.com/products/raspberry-pi-5/,Ubuntu Server 24.04 and ROS 2 Jazzy
+C02,Compute,Active cooler,Raspberry Pi Active Cooler SC1148,1,,Ordered,,Check clearance
+C03,Control,Microcontroller,WeAct STM32G474CEU6 core board,1,,On hand,,Record board revision. ST-Link V2 for flashing
+C04,Compute,Bench supply,Raspberry Pi 27 W USB-C supply SC1153,1,,Ordered,,Desk use only
+C05,Compute,USB hub,USB 3 hub,1,,Ordered,,The Pi has four USB-A ports
+D01,Drive,Encoder gearmotor,JGB37-520 12 V 76 rpm,2,,Ordered,,Confirm gear ratio and encoder counts and pin order on arrival
+D02,Drive,Motor driver,Adafruit DRV8871 breakout 3190,2,,Ordered,https://www.adafruit.com/product/3190,One per motor. See decision D02
+D03,Drive,Drive wheel,65 mm wheel with coupling and bracket,2,,Ordered,,Supplied with the motor kit. Measure loaded diameter
+D04,Drive,Caster,1.5 inch swivel caster,1,,Ordered,,See decision D01
+S01,Sensing,LiDAR,RPLIDAR C1,1,,Ordered,,USB adapter included. Mount fixed and level
+S02,Sensing,Wrist camera,OV9732 USB module 100 degree 720p,1,,Ordered,,Focus set for close range
+S03,Sensing,IMU,Adafruit BNO085 breakout 4754,1,,Ordered,https://www.adafruit.com/product/4754,See decision D03
+S04,Sensing,Fixed camera,USB webcam 720p,1,,Ordered,,Record field of view
+A01,Arm,Follower servo,Feetech STS3215-C018 12 V,7,,Ordered,,Six in the arm and one spare
+A02,Arm,Bus adapter,Waveshare Bus Servo Adapter (A),2,,Ordered,,One per arm. Set jumpers to B for USB
+A03,Arm,Leader servo 1:345,Feetech STS3215-C001 7.4 V,1,,Ordered,,Leader arm
+A04,Arm,Leader servo 1:191,Feetech STS3215-C044 7.4 V,2,,Ordered,,Leader arm
+A05,Arm,Leader servo 1:147,Feetech STS3215-C046 7.4 V,3,,Ordered,,Leader arm
+A06,Arm,Leader supply,5 V 3 A wall supply,1,,Ordered,,Leader arm only. Never connect to the 12 V follower supply
+A07,Arm,Follower bench supply,12 V 5 A wall supply,1,,Ordered,,Bench setup before the rover is wired
+L01,Lift,Arm lift,Stepper and driver,1,,Deferred,,See decision D08. Remaining parts not selected
 M01,Mechanical,Chassis and mounts,Custom printed set,1,,Proposed,,Track material mass by revision
+M02,Mechanical,Fasteners,M2.5 and M3 heat-set inserts and M2.5 standoffs,,,Ordered,,Record sizes and locations by revision

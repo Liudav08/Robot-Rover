@@ -2,7 +2,7 @@
 
 ## Decision
 
-Use two independently driven wheels with encoder feedback and a passive caster.
+Use two independently driven wheels with encoder feedback and one passive 1.5 inch swivel caster.
 
 ## Rationale
 
@@ -14,6 +14,7 @@ Use two independently driven wheels with encoder feedback and a passive caster.
 ## Alternatives considered
 
 - Tracked drivetrain.
+- Ball casters.
 
 ## Validation required
 

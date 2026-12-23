@@ -2,7 +2,7 @@
 
 ## Decision
 
-Use USB CDC for communication between the Raspberry Pi 5 and STM32G474CEU6.
+Use USB CDC for communication between the Raspberry Pi 5 and STM32G474CEU6. Keep UART as the backup link.
 
 ## Rationale
 
@@ -13,7 +13,7 @@ Use USB CDC for communication between the Raspberry Pi 5 and STM32G474CEU6.
 
 ## Alternatives considered
 
-- UART
+- UART, kept as the backup
 - CAN bus
 
 ## Validation required
