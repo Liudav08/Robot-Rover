@@ -4,7 +4,7 @@ P02,Power,Pi regulator,5 V 5 A candidate,1,,Review,,Verify supply interface and 
 P03,Power,Distribution and protection,,,,Review,,Document each branch separately
 C01,Compute,Host,Raspberry Pi 5 8 GB,1,,Proposed,,Record OS image
 C02,Compute,Active cooler,Pi 5 Active Cooler,1,,Proposed,,Check clearance
-C03,Control,Microcontroller,ESP32-S3,1,,Proposed,,Record development board revision
+C03,Control,Microcontroller,STM32G474,1,,Proposed,,Record development board revision
 D01,Drive,Encoder gearmotor,JGB37-520 12 V,2,,Proposed,,Confirm gear ratio and encoder counts
 D02,Drive,Dual motor driver,,1,,Review,,See decision D02
 S01,Sensing,LiDAR,RPLIDAR C1,1,,Proposed,,Confirm adapter
