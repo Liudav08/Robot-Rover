@@ -1,4 +1,4 @@
-# ESP32-S3 firmware
+# STM32G474 firmware
 
 Planned responsibilities are encoder sampling, wheel speed control, driver output and command expiry. No flashable firmware is included yet.
 
