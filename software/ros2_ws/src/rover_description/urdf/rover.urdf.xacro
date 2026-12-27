@@ -22,6 +22,12 @@
 <xacro:property name="ground_z" value="${wheel_z - wheel_radius}"/>
 <xacro:property name="caster_z" value="${ground_z + caster_radius}"/>
 
+<!-- LiDAR properties -->
+<xacro:property name="lidar_radius" value="0.0278"/>
+<xacro:property name="lidar_height" value="0.0413"/>
+<xacro:property name="lidar_scan_height" value="0.0298"/>
+<xacro:property name="lidar_x" value="0.02"/>
+
 <link name="base_footprint"/>
 
 <joint name="base_footprint_joint" type="fixed">
@@ -129,6 +135,24 @@
         <origin xyz="${caster_x} 0 ${caster_z}" rpy="0 0 0"/>
     </joint>
 
+    <link name="lidar_link">
+        <visual>
+            <origin xyz="0 0 ${lidar_height / 2 - lidar_scan_height}" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="${lidar_radius}" length="${lidar_height}"/>
+            </geometry>
+            <material name="lidar_black">
+                <color rgba="0.1 0.1 0.1 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="lidar_joint" type="fixed">
+        <parent link ="base_link"/>
+        <child link="lidar_link"/>
+        <origin xyz="${lidar_x} 0 ${chassis_height/2 + lidar_scan_height}" rpy="0 0 0"/>
+    </joint>
+
     <ros2_control name="RoverSystem" type="system">
         <hardware>
             <plugin>gz_ros2_control/GazeboSimSystem</plugin>
@@ -159,6 +183,33 @@
     <gazebo reference="caster_link">
         <mu1>0.001</mu1>
         <mu2>0.001</mu2>
+    </gazebo>
+
+    <gazebo reference="lidar_link">
+        <sensor name="lidar_sensor" type="gpu_lidar">
+            <pose>0 0 0 0 0 0</pose>
+            <topic>/lidar</topic>
+            <gz_frame_id>lidar_link</gz_frame_id>
+            <update_rate>10</update_rate>
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+
+            <lidar>
+                <scan>
+                    <horizontal>
+                        <samples>500</samples>
+                        <resolution>1</resolution>
+                        <min_angle>${-pi}</min_angle>
+                        <max_angle>${pi}</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.05</min>
+                    <max>12.0</max>
+                    <resolution>0.015</resolution>
+                </range>
+            </lidar>
+        </sensor>
     </gazebo>
 
 </robot>

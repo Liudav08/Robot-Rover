@@ -12,6 +12,7 @@ def generate_launch_description():
     package_dir = get_package_share_directory('rover_description')
 
     urdf_path = os.path.join(package_dir, 'urdf', 'rover.urdf.xacro')
+    world_path = os.path.join(package_dir, 'worlds', 'test_world.sdf')
     rviz_path = os.path.join(package_dir, 'config', 'rover.rviz')
 
     robot_description = xacro.process_file(urdf_path).toxml()
@@ -23,7 +24,7 @@ def generate_launch_description():
     )
 
     gazebo = ExecuteProcess(
-        cmd=['gz', 'sim', '-r', '-v', '4', 'empty.sdf'],
+        cmd=['gz', 'sim', '-r', '-v', '4', world_path],
         output='screen',
         emulate_tty=True
     )
@@ -51,7 +52,7 @@ def generate_launch_description():
         package='ros_gz_sim',
         executable='create',
         arguments=[
-            '-world', 'empty',
+            '-world', 'test_world',
             '-topic', '/robot_description',
             '-name', 'rover',
             '-z', '0.1'
