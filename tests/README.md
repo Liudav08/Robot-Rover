@@ -1,6 +1,6 @@
 # Verification plan
 
-All tests are pending. Use the [integration checklist](../docs/assembly/README.md) and copy the [report template](results/TEMPLATE.md) for each run.
+All formal tests are pending. Use the [integration checklist](../docs/assembly/README.md) and copy the [report template](results/TEMPLATE.md) for each run.
 
 | ID | Test | Pass condition |
 | --- | --- | --- |
@@ -13,3 +13,5 @@ All tests are pending. Use the [integration checklist](../docs/assembly/README.m
 | T07 | Pick and place a reference object | Releases in the target area without tipping or shifting the base |
 
 Mark a test blocked if its limits, prerequisites or stop procedure are missing. Link failed runs to issues and keep the original report after a retest.
+
+The follower arm was reported tested, working, computer-controlled and calibrated on 2026-12-27; test details were not recorded. This does not establish a result for T07. See the [project update](../docs/build-log/2026-12-27-Project-Update.md).

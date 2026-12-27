@@ -24,3 +24,5 @@ Fit a flyback diode (FR207) across the relay coil with its stripe on the positiv
 For each branch record the source, voltage range, continuous and peak current, connector, conductor size, return path, protection and disconnect. Link supporting datasheets and measured values.
 
 Keep the [pin map](pinout.csv) aligned with the [schematic](schematics/README.md) and firmware revision. Unassigned rows are unresolved.
+
+Wiring started as of 2026-12-27. The implemented connections and verification results still need to be recorded; see the [project update](../../docs/build-log/2026-12-27-Project-Update.md).
