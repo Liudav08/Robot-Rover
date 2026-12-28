@@ -1,6 +1,6 @@
 # Raspberry Pi software
 
-Target environment: Ubuntu 24.04 and ROS 2 Jazzy on a Raspberry Pi 5. No rover packages or launch files are included yet.
+Target environment: Ubuntu 24.04 and ROS 2 Jazzy on a Raspberry Pi 5. The first follower arm nodes are in [arm](arm/). They are standalone scripts that control the real servos, not a ROS package yet. The rover model and its simulation are on the `feature/rover-description` branch.
 
 ## Environment check
 
