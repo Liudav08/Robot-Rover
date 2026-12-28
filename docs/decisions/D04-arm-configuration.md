@@ -29,4 +29,4 @@ Each arm has its own Waveshare Bus Servo Adapter (A), with the jumpers set to B 
 
 ## Status
 
-Selected. As of 2026-12-27, the follower arm is built, calibrated, and tested; it works and can be controlled from the computer. The leader arm is being built and was expected to be finished today. The computer that hosts the leader arm is undecided. See [project update](../build-log/2026-12-27-Project-Update.md).
+Selected. As of 2026-12-27, both arms are built and calibrated, and the follower mirrors the leader. The validation above is still pending. The computer that hosts the leader arm is undecided. See [project update](../build-log/2026-12-27-Project-Update.md).

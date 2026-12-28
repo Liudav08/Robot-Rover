@@ -18,7 +18,7 @@
 
 A ROS 2 mobile manipulator: a differential drive base with LiDAR navigation and an SO-101 arm. The rover is being assembled and has not been driven yet.
 
-As of 2026-12-27, the follower arm is built, calibrated, tested and controllable from a computer. Wiring, frame design and component placement have started; the leader arm is being built. See the [project update](docs/build-log/2026-12-27-Project-Update.md).
+As of 2026-12-27, both arms are built and calibrated, and the follower mirrors the leader. Most of the wiring is done, frame design has started, and a model of the rover drives in simulation. See the [project update](docs/build-log/2026-12-27-Project-Update.md).
 
 <!-- Add a demo GIF here. -->
 
