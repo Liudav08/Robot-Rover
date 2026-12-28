@@ -1,8 +1,17 @@
 ## 2026-12-27
 
-- Built the SO101 follower arm.
-- Tested it; it now works and can be controlled from the computer.
-- Calibrated the follower arm.
-- Started wiring everything.
-- Started designing the frame and doing component placement.
-- Building the leader arm, expected to be finished today (2026-12-27).
+### Robotic arms and camera
+
+- Built and calibrated the SO-101 follower arm and verified that it responds to computer control.
+- Set up the camera for the follower arm.
+- Finished assembling and calibrating the leader arm and confirmed it works.
+- Set up the follower arm to mirror the leader arm’s movements.
+
+### Wiring and power
+
+- Completed most of the rover wiring.
+- Tested all power switches, relays and fuses.
+
+### Chassis
+
+- Started designing the frame and planning component placement.
