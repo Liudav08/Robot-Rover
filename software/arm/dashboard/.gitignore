@@ -1,0 +1,4 @@
+# Made on each laptop, not shared
+.venv/
+settings.json
+__pycache__/

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SO-101 arms</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23eb6834'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-state="off">
+
+<header>
+  <div class="status" aria-live="polite">
+    <h1 id="title">Starting…</h1>
+    <p id="subtitle"></p>
+  </div>
+  <div class="controls">
+    <fieldset id="speed" class="segmented">
+      <legend>Follow speed</legend>
+      <label><input type="radio" name="speed" value="slow" checked><span>Slow</span></label>
+      <label><input type="radio" name="speed" value="normal"><span>Normal</span></label>
+      <label><input type="radio" name="speed" value="fast"><span>Full</span></label>
+    </fieldset>
+    <button id="off">Motors off</button>
+    <button id="home">Go to rest</button>
+    <button id="connect" class="primary">Connect arms</button>
+    <button id="follow" class="primary">Follow leader</button>
+    <button id="stop" class="stop" title="Or press space">Stop</button>
+  </div>
+</header>
+
+<main>
+  <p id="message" role="status" hidden><span id="message-text"></span><button id="dismiss" class="quiet" aria-label="Dismiss">✕</button></p>
+  <section class="panel" id="view" aria-label="3D view of the arms">
+    <ul class="legend">
+      <li><i class="swatch follower"></i>Follower</li>
+      <li><i class="swatch leader"></i>Leader</li>
+      <li id="legend-rest" hidden><i class="swatch rest"></i>Rest position</li>
+    </ul>
+    <div class="panel-actions">
+      <button id="reset-rest" class="small" hidden>Use standard rest</button>
+      <button id="save" class="small" hidden>Save pose as rest</button>
+    </div>
+  </section>
+
+  <section class="panel" id="camera" aria-label="Wrist camera">
+    <video id="video" autoplay muted playsinline></video>
+    <div id="camera-empty">
+      <p id="camera-text">See what the gripper sees.</p>
+      <button id="camera-start">Turn on camera</button>
+    </div>
+    <div class="panel-actions">
+      <select id="camera-pick" class="small" aria-label="Camera" hidden></select>
+      <button id="camera-rotate" class="small" hidden>Rotate</button>
+    </div>
+  </section>
+</main>
+
+<section id="joints" aria-label="Joints" hidden></section>
+
+<footer hidden>
+  <details id="checks">
+    <summary id="checks-summary"></summary>
+    <ul id="checks-list"></ul>
+  </details>
+  <button id="disconnect" class="quiet" hidden>Disconnect</button>
+</footer>
+
+<dialog id="setup">
+  <form method="dialog">
+    <h2>Connect the arms</h2>
+    <p id="setup-text"></p>
+    <div class="field">
+      <label for="port-follower"><i class="swatch follower"></i>Follower <span>12 V</span></label>
+      <select id="port-follower"></select>
+    </div>
+    <div class="field">
+      <label for="port-leader"><i class="swatch leader"></i>Leader <span>5 V</span></label>
+      <select id="port-leader"></select>
+    </div>
+    <p id="setup-error" class="error" role="alert" hidden></p>
+    <button type="button" id="forget" class="small" hidden>Forget which arm is which</button>
+    <div class="actions">
+      <button type="button" id="practice" class="quiet">Practice without arms</button>
+      <button type="button" id="rescan">Look again</button>
+      <button type="button" id="connect-now" class="primary">Connect</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <ul id="confirm-list"></ul>
+    <div class="actions">
+      <button value="no">Cancel</button>
+      <button value="yes" class="primary" id="confirm-yes"></button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>
