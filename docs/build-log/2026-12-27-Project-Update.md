@@ -32,7 +32,7 @@
 ### Chassis
 
 - Measured parts for the chassis.
-- Started designing the frame and planning component placement.
+- Finished the rover body CAD in SolidWorks: split base plate, LiDAR tray, arm deck and electronics shelf. See the [CAD files](../../hardware/mechanical/cad/rover-body/) and [print files](../../hardware/mechanical/prints/Robot-Body/).
 - Began printing base of chassis
 
 ### Software
