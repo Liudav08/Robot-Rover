@@ -1,0 +1,56 @@
+# Settings for the pick. Distances are in metres and angles in degrees.
+# PLACEHOLDER marks a value nobody has measured yet. The simulation runs on them, the real arm can't.
+
+object:
+  size: 0.030                 # cube side. Matches the 30 mm cube in hardware/mechanical/prints/Pick-Cubes
+  # OpenCV colour range [hue 0-179, saturation 0-255, value 0-255].
+  # If the low hue is above the high hue, the range wraps through red.
+  hsv_low: [45, 90, 50]       # PLACEHOLDER: a green cube
+  hsv_high: [85, 255, 255]    # PLACEHOLDER
+  min_area: 150               # PLACEHOLDER: smallest blob to accept, in pixels
+  min_match: 0.75             # PLACEHOLDER: how well the blob must fit a cube of this size, 0 to 1
+
+floor_z: 0.0                  # floor height in the arm's base frame. 0 when the arm stands on the same
+                              # surface as the cube. On the rover it's minus the arm deck's height
+
+camera:                       # the wrist camera
+  width: 1280
+  height: 720
+  # Lens values from calibration. PLACEHOLDER: worked out from the 100 degree figure in the BOM, taken as diagonal
+  fx: 616.0
+  fy: 616.0
+  cx: 640.0
+  cy: 360.0
+  distortion: [0.0, 0.0, 0.0, 0.0, 0.0]    # PLACEHOLDER: a lens this wide will need real values
+  # Where the camera sits, in the gripper tip's frame (see kinematics.py). PLACEHOLDER until measured
+  position: [0.0, 0.055, -0.090]
+  aim: [-0.015, 0.0, 0.020]   # a point it looks straight at, in the same frame
+  roll: 0.0                   # turn about its line of sight
+
+arm:
+  # Joint limits [low, high]. From so101.urdf, except wrist_roll, which is the dashboard's cable limit
+  limits:
+    shoulder_pan: [-110, 110]
+    shoulder_lift: [-100, 100]
+    elbow_flex: [-96, 96]
+    wrist_flex: [-95, 95]
+    wrist_roll: [-148, 148]
+  speed: 30                   # degrees per second. PLACEHOLDER
+  # How far the gripper may lean outwards from straight down, tried in order. Looking down from high up
+  # needs more lean, because wrist_flex runs out of travel when the arm stands on the floor
+  tilts: [0, 15]
+  look_tilts: [0, 15, 30]
+
+pick:
+  look_from: [[0.22, 0.0], [0.17, 0.14], [0.17, -0.14]]   # places (x, y) to look down from, tried in order
+  look_height: 0.16           # tip height above the floor while searching. PLACEHOLDER
+  hover_height: 0.10          # tip height above the floor for the second look. PLACEHOLDER
+  grasp_height: 0.012         # tip height above the floor when gripping. The jaw reaches 6 mm below the tip
+  lift_height: 0.12
+  jaw_clearance: 0.006        # gap to leave between the fixed jaw and the cube. PLACEHOLDER
+  close_enough: 0.003         # stop looking again once the estimate moves less than this
+  max_looks: 4                # looks from hover height
+  attempts: 3
+  open: 45                    # gripper opening while approaching, percent
+  # A gripper that ends up this many percent below the opening expected for the cube has missed it
+  miss_margin: 5              # PLACEHOLDER
